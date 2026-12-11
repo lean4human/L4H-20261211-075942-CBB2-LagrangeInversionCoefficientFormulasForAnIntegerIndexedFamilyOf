@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-075942-CBB2-LagrangeInversionCoefficientFormulasForAnIntegerIndexedFamilyOf",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For an integer $r$ let $f_r(t)=t((1-t^2)^r-t)$ (for $r<0$, $(1-t^2)^r$ is the $|r|$-th power of the formal reciprocal of $1-t^2$), let $U_r$ be its inverse with $U_r(0)=0$, $f_r(U_r)=x$, and write $U_r(x)/x=\\sum_{n\\ge0}a_n^{(r)}x^n$. Here $\\binom bk=b(b-1)\\cdots(b-k+1)/k!$ for any integer $b$ and $\\binom b0=1$. Then for all $n\\ge0$, $s\\ge1$: $[x^n](U_r/x)^s=\\frac{s}{n+s}\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{2n+s-2k-1}{n-2k}(-1)^k\\binom{-r(2n+s-2k)}{k}$. For $r\\ge1$ and all $n$: $a_n^{(r)}=\\frac1{n+1}\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{2n-2k}{n}\\binom{r(2n-2k+1)+k-1}{k}$. All $a_n^{(r)}$ are integers, and strictly positive when $r\\ge0$. Every $U_r/x$ is algebraic (a root of a nonzero polynomial in $\\mathbb{Q}[x][Y]$) and D-finite.",
+          "title": "Lagrange-inversion coefficient formulas for an integer-indexed family of inverse series",
+          "value": "The cases where the integer exponent is one, two, three and minus one are the OEIS sequences A001002, A392976, A392977, A370839, whose published binomial sums this unifies, extending them to all integer exponents and all positive powers.\n\nLagrange inversion applied to the functional equation stating that the defining power series evaluated at the inverse series returns the variable gives, as a single binomial sum, the coefficients of every positive power of the quotient of the inverse series by the variable. Integrality and positivity are read off from the sum or the combinatorial form, and algebraicity (hence D-finiteness) follows from the defining equation."
+        },
+        "zh": {
+          "statement": "对整数 $r$，令 $f_r(t)=t((1-t^2)^r-t)$（$r<0$ 时 $(1-t^2)^r$ 表示 $1-t^2$ 的形式倒数的 $|r|$ 次幂），$U_r$ 为其满足 $U_r(0)=0$、$f_r(U_r)=x$ 的逆，并记 $U_r(x)/x=\\sum_{n\\ge0}a_n^{(r)}x^n$。其中对任意整数 $b$，$\\binom bk=b(b-1)\\cdots(b-k+1)/k!$，$\\binom b0=1$。则对所有 $n\\ge0$、$s\\ge1$：$[x^n](U_r/x)^s=\\frac{s}{n+s}\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{2n+s-2k-1}{n-2k}(-1)^k\\binom{-r(2n+s-2k)}{k}$。当 $r\\ge1$ 时对所有 $n$：$a_n^{(r)}=\\frac1{n+1}\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{2n-2k}{n}\\binom{r(2n-2k+1)+k-1}{k}$。所有 $a_n^{(r)}$ 为整数，且当 $r\\ge0$ 时严格为正。每个 $U_r/x$ 都是代数的（为 $\\mathbb{Q}[x][Y]$ 中某非零多项式的根）且是 D-有限的。",
+          "title": "一族以整数为指标的逆级数的 Lagrange 反演系数公式",
+          "value": "整数指数为一、二、三和负一的情形分别对应 OEIS 序列 A001002、A392976、A392977、A370839，本结果统一了它们已发表的二项和公式，并推广到所有整数指数与所有正整数次幂。\n\n对“定义幂级数在逆级数处取值等于变量”这一函数方程应用 Lagrange 反演，把逆级数除以变量所得之商的各正整数次幂的系数写成单个二项和。整性与正性可由该和或其组合形式读出，代数性（从而 D-有限性）由定义方程得出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 195–197, 199–202, 204–205, 207–208, 210–212",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. It extends Barry (2011, Theorem 3 and Example 7), which is the case where the integer exponent is one; the formulas in the OEIS entries are due to S. Manyama and P. D. Hanna; the proof uses Gessel's Lagrange inversion.",
+        "revision": "479a1aa776c57ca3e2039ccce0d4ae27a7751ff5",
+        "sha256": "b4ca5aa8073c1653198f1124aa737de8721fb1e94dfc20ecece42219807f78d9"
+      },
+      "state": "preparing",
+      "target_digest": "58e00469b290a6be4034a3a3f79a61c6cf47deca6473c2ed6ea7952c9639e61b"
+    }
+  }
 }
