@@ -24,6 +24,30 @@
           "value": "整数指数为一、二、三和负一的情形分别对应 OEIS 序列 A001002、A392976、A392977、A370839，本结果统一了它们已发表的二项和公式，并推广到所有整数指数与所有正整数次幂。\n\n对“定义幂级数在逆级数处取值等于变量”这一函数方程应用 Lagrange 反演，把逆级数除以变量所得之商的各正整数次幂的系数写成单个二项和。整性与正性可由该和或其组合形式读出，代数性（从而 D-有限性）由定义方程得出。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=0$ included ($a_0^{(r)}=1$); $r=0$ included in the power formula, integrality and positivity ($a_n^{(0)}$ are Catalan numbers); negative $r$ included except for positivity (e.g. $a_4^{(-1)}=-5$).",
+        "correspondence": {
+          "conclusion": "$[x^n](U_r/x)^s=\\frac{s}{n+s}\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{2n+s-2k-1}{n-2k}(-1)^k\\binom{-r(2n+s-2k)}{k}$; for $r\\ge1$, $a_n^{(r)}=\\frac1{n+1}\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{2n-2k}{n}\\binom{r(2n-2k+1)+k-1}{k}$; all $a_n^{(r)}$ integers; strictly positive for $r\\ge0$; $U_r/x$ algebraic and D-finite.",
+          "correspondence": "`famZPow` gives (1-V^2)^r for every integer r: for r<0 it is a power of the field-coefficient inverse, which is the true reciprocal because the constant term is 1 when U(0)=0. So `famF r` is f_r. The power formula uses `Nat.choose (2n+s-2k-1) (n-2k)`, `(-1)^k`, `Ring.choose (-r*(2n+s-2k)) k` and s/(n+s), summed over k ∈ range(n/2+1). This matches the source's generalized binomial b(b-1)…(b-k+1)/k!, and since 2k≤n and s≥1 no ℕ subtraction truncates. I spot-checked r=2, n=2, s=1, which gives 4. The other conjuncts match the source's hypotheses and conclusions exactly: the r≥1 single-power formula, integrality for every r, strict positivity for r≥0 only, algebraicity (a nonzero P in ℚ[x][Y] vanishing at A via the polynomial→power-series hom) and D-finiteness (a nonzero p of some order).",
+          "definitions": "For $r\\in\\mathbb{Z}$, $f_r(t)=t((1-t^2)^r-t)$, where for $r<0$ $(1-t^2)^r$ is the $|r|$-th power of the formal reciprocal of $1-t^2$. $U_r$ is the inverse with $U_r(0)=0$, $f_r(U_r)=x$; $U_r/x=\\sum a_n^{(r)}x^n$. Generalized binomial: $\\binom{b}{k}=b(b-1)\\cdots(b-k+1)/k!$ for integer $b$, $\\binom b0=1$. Algebraic: a nonzero $P\\in\\mathbb{Q}[x][Y]$ with $P(x,U_r/x)=0$. D-finite: a nonzero homogeneous linear ODE with coefficients in $\\mathbb{Q}[x]$.",
+          "hypotheses": "$r$ any integer; $s\\ge1$ for the power formula; $r\\ge1$ for the second formula; $r\\ge0$ for positivity.",
+          "reviewer": "site-review--qNGr0P5H5xErJhamDxxsXpeJffC6D61dCjpqIEWy3w",
+          "scope": "Original curated target direct-395a62ac4c71a0757a90e725 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For an integer $r$ let $f_r(t)=t((1-t^2)^r-t)$ (for $r<0$, $(1-t^2)^r$ is the $|r|$-th power of the formal reciprocal of $1-t^2$), let $U_r$ be its inverse with $U_r(0)=0$, $f_r(U_r)=x$, and write $U_r(x)/x=\\sum_{n\\ge0}a_n^{(r)}x^n$. Here $\\binom bk=b(b-1)\\cdots(b-k+1)/k!$ for any integer $b$ and $\\binom b0=1$. Then for all $n\\ge0$, $s\\ge1$: $[x^n](U_r/x)^s=\\frac{s}{n+s}\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{2n+s-2k-1}{n-2k}(-1)^k\\binom{-r(2n+s-2k)}{k}$. For $r\\ge1$ and all $n$: $a_n^{(r)}=\\frac1{n+1}\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{2n-2k}{n}\\binom{r(2n-2k+1)+k-1}{k}$. All $a_n^{(r)}$ are integers, and strictly positive when $r\\ge0$. Every $U_r/x$ is algebraic (a root of a nonzero polynomial in $\\mathbb{Q}[x][Y]$) and D-finite."
+        },
+        "dependencies": "Lagrange inversion (Gessel, Theorem 2.1.1), binomial series, the fact that algebraic series over $\\mathbb{Q}(x)$ are D-finite.",
+        "domains": "$r\\in\\mathbb{Z}$; $n,s\\in\\mathbb{N}$ with $s\\ge1$; summation index $k\\in\\{0,\\dots,\\lfloor n/2\\rfloor\\}$; series over $\\mathbb{Q}$.",
+        "evidence": {
+          "audit_sha256": "1f3d879559e8e5acdb542967ba5d558d0db7bd4b4e81fdcfd03626120e0fae90",
+          "owner_pull_request": 1,
+          "proposal_sha256": "efde91db8b9aa115159dc550bf569c3344c6d3e25a793c451822d6545ff2cba3"
+        },
+        "nonvacuity": "Existence of $U_r$ for each $r$ is a conjunct; the source checks the formulas against recursive reversion for $r=-3..5$, $s=1..4$, $n=0..22$, and e.g. $r=2$ gives $1,1,4,15,67$.",
+        "preparer": "site-publication-479a1aa776c57ca3e2039ccce0d4ae27a7751ff5",
+        "reviewer": "site-review--qNGr0P5H5xErJhamDxxsXpeJffC6D61dCjpqIEWy3w",
+        "source_sha256": "b4ca5aa8073c1653198f1124aa737de8721fb1e94dfc20ecece42219807f78d9",
+        "target_digest": "58e00469b290a6be4034a3a3f79a61c6cf47deca6473c2ed6ea7952c9639e61b"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "479a1aa776c57ca3e2039ccce0d4ae27a7751ff5",
         "sha256": "b4ca5aa8073c1653198f1124aa737de8721fb1e94dfc20ecece42219807f78d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58e00469b290a6be4034a3a3f79a61c6cf47deca6473c2ed6ea7952c9639e61b"
     }
   }
